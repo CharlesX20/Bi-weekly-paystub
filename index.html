@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CharlesGPT Paystub Portal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Georgia, 'Times New Roman', Times, serif;
+            font-weight: 800;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 450px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .logo {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        
+        .logo h1 {
+            font-size: 2.2rem;
+            margin-bottom: 5px;
+            background: linear-gradient(to right, #fff, #ffdd40);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        .logo p {
+            font-size: 1.3rem;
+            padding: 1rem;
+            margin-top: 1rem;
+            border-radius: 30px;
+            background-color: green;
+        }
+        
+        .form-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        .input-group label {
+            font-size: 0.9rem;
+            font-weight: 500;
+            padding-left: 5px;
+        }
+        
+        .input-group input {
+            padding: 15px;
+            border-radius: 12px;
+            border: none;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .input-group input:focus {
+            outline: none;
+            background: rgba(255, 255, 255, 0.3);
+            box-shadow: 0 0 0 3px rgba(255, 221, 64, 0.3);
+        }
+        
+        .input-group input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+        
+        .btn {
+            padding: 15px;
+            border-radius: 12px;
+            border: none;
+            background: linear-gradient(to right, #ff8a00, #ffc400);
+            color: #1a2a6c;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .btn:active {
+            transform: translateY(0);
+        }
+        
+        .message {
+            text-align: center;
+            padding: 10px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            margin-top: 10px;
+            display: none;
+        }
+        
+        .error {
+            background: rgba(178, 31, 31, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .success {
+            background: rgba(40, 167, 69, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .paystub-container {
+            display: none;
+            flex-direction: column;
+            gap: 25px;
+        }
+        
+        .paystub-header {
+            text-align: center;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .paystub-header h2 {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+            color: #ffdd40;
+        }
+        
+        .paystub-details {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+        }
+        
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+        
+        .detail-label {
+            font-weight: 500;
+        }
+        
+        .detail-value {
+            font-weight: 600;
+            color: #ffdd40;
+        }
+        
+        .earnings{
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 12px;
+        }
+        
+        .section-title {
+            margin-bottom: 15px;
+            color: #ffdd40;
+            font-size: 1.2rem;
+            padding-bottom: 5px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .logout-btn {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            margin-top: 10px;
+        }
+        
+        .logout-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                padding: 20px;
+            }
+            
+            .logo h1 {
+                font-size: 1.8rem;
+            }
+            
+            .btn {
+                padding: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Login Section -->
+        <div id="login-section">
+            <div class="logo">
+                <h1><i class="fas fa-file-invoice-dollar"></i> CharlesGPT</h1>
+                <p>Paystub is now available!</p>
+            </div>
+            
+            <div class="form-container">
+                <div class="input-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" placeholder="Enter your username">
+                </div>
+                
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Enter your password">
+                </div>
+                
+                <button class="btn" id="login-btn">View Paystub</button>
+                
+                <div class="message error" id="error-message">
+                    <i class="fas fa-exclamation-circle"></i> Invalid username or password
+                </div>
+            </div>
+        </div>
+        
+        <!-- Paystub Section -->
+        <div class="paystub-container" id="paystub-section">
+            <div class="paystub-header">
+                <h2>Paystub Details</h2>
+                <p>Pay Period: 2 weeks</p>
+            </div>
+            
+            <div class="paystub-details">
+                <div class="detail-row">
+                    <span class="detail-label">Employee ID</span>
+                    <span class="detail-value">CGPT-7894</span>
+                </div>
+                
+                <div class="detail-row">
+                    <span class="detail-label">Employee Name</span>
+                    <span class="detail-value">Micheal Chime</span>
+                </div>
+                
+                <div class="detail-row">
+                    <span class="detail-label">Pay Date</span>
+                    <span class="detail-value">September 14, 2025</span>
+                </div>
+            </div>
+            
+            <div class="earnings">
+                <h3 class="section-title">Earnings</h3>
+                <div class="detail-row">
+                    <span class="detail-label">Days worked</span>
+                    <span class="detail-value">10 days</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Daily Rate</span>
+                    <span class="detail-value">$1.00</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Gross Pay</span>
+                    <span class="detail-value">$10.00</span>
+                </div>
+            </div>
+            
+            <div class="paystub-details">
+                <div class="detail-row">
+                    <span class="detail-label">Net Pay</span>
+                    <span class="detail-value">$10.00</span>
+                </div>
+            </div>
+            
+            <button class="btn logout-btn" id="logout-btn"><i class="fas fa-arrow-left"></i> Back to Login</button>
+        </div>
+    </div>
+
+    <script>
+        // Set your credentials here
+        const CORRECT_USERNAME = "michealmybro";
+        const CORRECT_PASSWORD = "dusone";
+        
+        // DOM Elements
+        const loginSection = document.getElementById('login-section');
+        const paystubSection = document.getElementById('paystub-section');
+        const usernameInput = document.getElementById('username');
+        const passwordInput = document.getElementById('password');
+        const loginBtn = document.getElementById('login-btn');
+        const logoutBtn = document.getElementById('logout-btn');
+        const errorMessage = document.getElementById('error-message');
+        
+        // Login function
+        loginBtn.addEventListener('click', function() {
+            const username = usernameInput.value.trim();
+            const password = passwordInput.value.trim();
+            
+            if (username === CORRECT_USERNAME && password === CORRECT_PASSWORD) {
+                // Successful login
+                loginSection.style.display = 'none';
+                paystubSection.style.display = 'flex';
+                errorMessage.style.display = 'none';
+            } else {
+                // Failed login
+                errorMessage.style.display = 'block';
+                usernameInput.style.animation = 'shake 0.5s';
+                passwordInput.style.animation = 'shake 0.5s';
+                
+                setTimeout(() => {
+                    usernameInput.style.animation = '';
+                    passwordInput.style.animation = '';
+                }, 500);
+            }
+        });
+        
+        // Logout function
+        logoutBtn.addEventListener('click', function() {
+            loginSection.style.display = 'block';
+            paystubSection.style.display = 'none';
+            usernameInput.value = '';
+            passwordInput.value = '';
+        });
+        
+        // Allow login with Enter key
+        passwordInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                loginBtn.click();
+            }
+        });
+        
+        // Add shake animation for login errors
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes shake {
+                0%, 100% { transform: translateX(0); }
+                20%, 60% { transform: translateX(-5px); }
+                40%, 80% { transform: translateX(5px); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
